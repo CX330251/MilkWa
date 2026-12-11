@@ -1,0 +1,17 @@
+{
+  "name": "workbench",
+  "description": "Show the miniapp project summary as an MCP App inline card. Requires MCP Apps support. The inline card opens the workbench in the host tool panel when the user clicks its button. Only accepts projectRoot; does not start or control H5 compilation. Use control for H5 actions. H5 URLs are internal to the MCP App workbench. Unless the user explicitly requests browser use, do not open them with OpenPreview, browser tools or shell commands, including for validation or screenshots. The workbench polls preview state and loads the page automatically. Before opening or reopening H5 preview, call status once to reuse an existing process. Do not repeatedly poll status or sleep while waiting for H5 compilation; the workbench handles that.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      }
+    },
+    "required": [
+      "projectRoot"
+    ]
+  }
+}

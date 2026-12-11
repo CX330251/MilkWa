@@ -1,0 +1,44 @@
+{
+  "name": "inspect",
+  "description": "Read miniapp logs for debugging: compile includes project preparation, SDK installation, compilation, preview-package upload, QR generation and development-version upload. Compile logs distinguish web and miniapp scope; miniapp task logs include operationId, platform when applicable, and phase. SDK diagnostics are redacted, raw SDK output is excluded. Defaults to the latest 100 entries; use cursor as after to continue, and source to filter. Optional operationId accepts only the latest task and filters its tagged logs. Legacy untagged logs use the task time window. Build logs survive MCP restarts and are capped at 8 MiB. Starting a fresh preview process clears all three log sources, including both H5 and miniapp task logs; reusing the process does not clear logs. compileAfter marks a compile-log clear. Runtime/network logs sync from the open workbench every 5 seconds; their files and committed cache are capped at 2 MiB per source. truncated reports queue loss or retention limits. Logs survive preview stop, worker failure, HMR and page reconnect; only a fresh preview process or manual clear removes them. Runtime/network logs are not restored after MCP restart. Optional session is the workbench log session from a repair request and filters that session; a superseded session is rejected. Omit session to read retained history and omit operationId for these sources. Use status for preview readiness and task progress.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "after": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 100
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "all",
+          "compile",
+          "runtime",
+          "network"
+        ],
+        "default": "compile"
+      },
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "session": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "projectRoot"
+    ]
+  }
+}

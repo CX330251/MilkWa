@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFC93C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CatchNaiwa · 打奶蛙</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FFC93C'/%3E%3Ccircle cx='32' cy='35' r='18' fill='%238d5c35'/%3E%3Ccircle cx='24' cy='22' r='7' fill='%238d5c35'/%3E%3Ccircle cx='40' cy='22' r='7' fill='%238d5c35'/%3E%3Ccircle cx='25' cy='32' r='3' fill='%231e2a1c'/%3E%3Ccircle cx='39' cy='32' r='3' fill='%231e2a1c'/%3E%3Cellipse cx='32' cy='41' rx='9' ry='7' fill='%23e9c9a1'/%3E%3Cellipse cx='32' cy='40' rx='3' ry='2.4' fill='%233a1d0e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 主界面 -->
+  <section class="view is-active" id="view-home">
+    <div class="home-top">
+      <span class="wordmark">CatchNaiwa</span>
+      <button id="sound-toggle" class="sound-pill" type="button" aria-pressed="true">
+        <span class="sound-dot" aria-hidden="true"></span><span id="sound-label">音效 开</span>
+      </button>
+    </div>
+
+    <div class="home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">纯计时 · 手感练习</p>
+        <h1 class="hero-title">打奶蛙</h1>
+        <p class="hero-sub">敲下去，别让它溜走。</p>
+        <div class="wallet">
+          <span>金币</span>
+          <strong id="home-gold">50</strong>
+        </div>
+      </div>
+      <div class="hero-sun" aria-hidden="true">
+        <div class="hero-mole mole">
+          <span class="mole-default">
+            <span class="mole-ear left"></span><span class="mole-ear right"></span>
+            <span class="mole-face">
+              <span class="mole-eye left"></span><span class="mole-eye right"></span>
+              <span class="mole-snout"><span class="mole-nose"></span></span>
+            </span>
+          </span>
+          <img class="mole-skin" alt="" draggable="false">
+        </div>
+      </div>
+    </div>
+
+    <button id="btn-start" class="cta-btn" type="button">
+      <span>开始游戏</span>
+      <span class="cta-arrow" aria-hidden="true"></span>
+    </button>
+
+    <div class="menu-grid">
+      <button class="menu-card" type="button" data-nav="rules">
+        <span class="menu-icon icon-rules" aria-hidden="true">规</span>
+        <span class="menu-text"><strong>游戏规则说明</strong><small>计分 · 失误</small></span>
+      </button>
+      <button class="menu-card" type="button" data-nav="settings">
+        <span class="menu-icon icon-settings" aria-hidden="true">设</span>
+        <span class="menu-text"><strong>关卡设置</strong><small>洞数 · 时长</small></span>
+      </button>
+      <button class="menu-card" type="button" data-nav="shop">
+        <span class="menu-icon icon-shop" aria-hidden="true">商</span>
+        <span class="menu-text"><strong>商店</strong><small>道具补给</small></span>
+      </button>
+      <button id="btn-import-skin" class="menu-card" type="button">
+        <span class="menu-icon icon-skin" aria-hidden="true">皮</span>
+        <span class="menu-text"><strong>导入皮肤</strong><small>换一张奶蛙照片</small></span>
+      </button>
+    </div>
+
+    <p class="home-foot">设置与进度自动保存在本机浏览器</p>
+  </section>
+
+  <!-- 规则说明 -->
+  <section class="view" id="view-rules">
+    <header class="page-top">
+      <button class="pill-btn back-btn" type="button" data-nav="home">
+        <span class="arrow-left" aria-hidden="true"></span>返回
+      </button>
+      <h2 class="page-title">游戏规则</h2>
+      <span class="top-balance" aria-hidden="true"></span>
+    </header>
+    <div class="page-body">
+      <p class="current-line" id="rules-current">当前关卡加载中…</p>
+      <div class="paper-card">
+        <ol class="rule-list">
+          <li>
+            <b>奶蛙出没</b>
+            <span>同一时刻只出现一只奶蛙。它在洞里停留一段时间后缩回，间隔一段时间再出现在随机洞位，并且不会连续出现在同一个洞里。</span>
+          </li>
+          <li>
+            <b>命中得分</b>
+            <span>点中奶蛙 +10 金币，奶蛙立刻缩回。点空洞不扣分、不扣机会、不算失误。</span>
+          </li>
+          <li>
+            <b>三次失误</b>
+            <span>没打中奶蛙算一次打空。累计 3 次打空，本局立即失败。</span>
+          </li>
+          <li>
+            <b>时间到就结算</b>
+            <span>纯计时练习，没有通关目标。倒计时归零自动结算，展示本局命中数和金币收入。</span>
+          </li>
+          <li>
+            <b>道具怎么用</b>
+            <span>游戏页底部有三个道具按钮，右上角角标是持有数量。天罗地网：下一次命中判定必然成功；复活药：重新获得 3 次机会；时间冻结：当前倒计时 +10 秒。只有在游戏中点击道具按钮才会消耗。</span>
+          </li>
+          <li>
+            <b>本地存档</b>
+            <span>金币、道具数量、皮肤和关卡设置都保存在本机浏览器。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关卡设置 -->
+  <section class="view" id="view-settings">
+    <header class="page-top">
+      <button class="pill-btn back-btn" type="button" data-nav="home">
+        <span class="arrow-left" aria-hidden="true"></span>返回
+      </button>
+      <h2 class="page-title">关卡设置</h2>
+      <span class="top-balance" aria-hidden="true"></span>
+    </header>
+    <div class="page-body">
+      <div class="paper-card">
+        <p class="settings-intro">拖动滑杆即可微调手感，数值自动保存在本机，下一局生效。</p>
+
+        <div class="setting-row">
+          <div class="setting-head">
+            <label for="set-holes">地洞数量</label>
+            <output id="out-holes" for="set-holes">9 个</output>
+          </div>
+          <input class="range" type="range" id="set-holes" min="1" max="12" step="1" value="9">
+          <p class="setting-help">最多 12 个洞，默认 9 个。</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-head">
+            <label for="set-stay">奶蛙停留时长</label>
+            <output id="out-stay" for="set-stay">2.0 秒</output>
+          </div>
+          <input class="range" type="range" id="set-stay" min="0.3" max="8" step="0.1" value="2">
+          <p class="setting-help">奶蛙从出现到缩回的时间。调短更考验反应。</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-head">
+            <label for="set-gap">出现间隔</label>
+            <output id="out-gap" for="set-gap">2.0 秒</output>
+          </div>
+          <input class="range" type="range" id="set-gap" min="0.3" max="8" step="0.1" value="2">
+          <p class="setting-help">一只奶蛙缩回后，下一只出现前的空档。</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-head">
+            <label for="set-duration">倒计时总时长</label>
+            <output id="out-duration" for="set-duration">60 秒</output>
+          </div>
+          <input class="range" type="range" id="set-duration" min="10" max="300" step="5" value="60">
+          <p class="setting-help">时间到直接结算，可设 10–300 秒。</p>
+        </div>
+
+        <div class="settings-actions">
+          <button id="btn-reset-settings" class="btn-ghost" type="button">恢复默认</button>
+        </div>
+      </div>
+      <p class="page-foot">奶蛙停留、出现间隔与洞数都会应用到下一局游戏。</p>
+    </div>
+  </section>
+
+  <!-- 商店 -->
+  <section class="view" id="view-shop">
+    <header class="page-top">
+      <button class="pill-btn back-btn" type="button" data-nav="home">
+        <span class="arrow-left" aria-hidden="true"></span>返回
+      </button>
+      <h2 class="page-title">商店</h2>
+      <div class="wallet wallet-small">
+        <span>金币</span>
+        <strong id="shop-gold">50</strong>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="shop-list" id="shop-list"></div>
+      <p class="page-foot">购买后道具进入背包。只有在游戏中点击底部道具按钮才会消耗一次。</p>
+    </div>
+  </section>
+
+  <!-- 游戏页 -->
+  <section class="view game-view" id="view-game">
+    <header class="game-top">
+      <button id="game-back" class="pill-btn" type="button">
+        <span class="arrow-left" aria-hidden="true"></span>返回
+      </button>
+      <div class="timer-pill">
+        <span class="timer-label">倒计时</span>
+        <strong id="timer">01:00</strong>
+      </div>
+      <button id="game-shop" class="pill-btn shop-pill" type="button">商店</button>
+    </header>
+
+    <div class="hud">
+      <span class="hud-chip">命中 <b id="hud-hits">0</b></span>
+      <span class="hud-chip hud-miss">失误 <b id="hud-misses">0</b><span class="hud-dim">/3</span></span>
+      <span class="hud-chip">本局 <b id="hud-earned">0</b></span>
+    </div>
+
+    <div class="field-wrap">
+      <div id="grid" class="grid" role="group" aria-label="地洞网格"></div>
+      <div id="net-flag" class="net-flag" hidden>天罗地网待命</div>
+    </div>
+
+    <div class="item-bar-wrap">
+      <div id="item-bar" class="item-bar"></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-stage">
+      <img id="modal-art" class="modal-art" alt="" draggable="false" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <p class="modal-kicker" id="modal-kicker"></p>
+        <h3 id="modal-title"></h3>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input id="skin-input" type="file" accept="image/*" hidden>
+<script src="game.js"></script>
+</body>
+</html>

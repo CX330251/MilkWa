@@ -1,0 +1,35 @@
+{
+  "name": "prepare",
+  "description": "Prepare a project: check reads Node, Taro and SDK availability without installing or building; init creates a NEW directory using Taro 4.1.9 React/TypeScript/Webpack5/Sass without installing dependencies; install installs npm project dependencies and refuses pnpm/yarn projects; build requires platform and compiles locally without uploading. init may download the CLI; install runs package lifecycle scripts. init/install/build return operationId; poll status with that ID before the next step.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "check",
+          "init",
+          "install",
+          "build"
+        ]
+      },
+      "platform": {
+        "type": "string",
+        "enum": [
+          "weapp",
+          "tt",
+          "alipay"
+        ]
+      }
+    },
+    "required": [
+      "projectRoot",
+      "action"
+    ]
+  }
+}

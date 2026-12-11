@@ -1,0 +1,41 @@
+{
+  "name": "publish",
+  "description": "Prepare the selected platform SDK on demand, build and upload a DEVELOPMENT VERSION only, reusing a successful same-platform build when sources and output are unchanged. despite the tool name. First use downloads its locked SDK and may run installation scripts; later calls reuse it. Does NOT submit for review, release to production, or automatically set an experience version. Requires user confirmation of platform, version and release notes (description), and confirmed: true. Returns operationId; poll status with that ID. After an upload timeout or connection interruption, verify platform records before retrying.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "platform": {
+        "type": "string",
+        "enum": [
+          "weapp",
+          "tt",
+          "alipay"
+        ]
+      },
+      "version": {
+        "type": "string",
+        "pattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "confirmed": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "projectRoot",
+      "platform",
+      "version",
+      "description",
+      "confirmed"
+    ]
+  }
+}

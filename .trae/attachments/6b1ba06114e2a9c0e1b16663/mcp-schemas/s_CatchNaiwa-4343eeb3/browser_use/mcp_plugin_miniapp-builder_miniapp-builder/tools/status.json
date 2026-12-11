@@ -1,0 +1,21 @@
+{
+  "name": "status",
+  "description": "Read current project state: preview readiness, busy state, builds, the latest task as operation, latest QR artifacts per platform as qrcodes, and credential configuration presence (never secrets). Optional operationId must match the latest task; older tasks are discarded. preview.state ready means H5 compilation succeeded; stale or expired QR records require regeneration. Failed tasks return failed with the specific error and errorCode. recovery/dependencyRecovery describe bounded automatic repairs and preserve the initial error, attempts and outcome. After a failure in upload or qrcode phase, verify platform records before retrying. The latest task and QR artifacts survive service restarts. H5 URLs are internal to the MCP App workbench. Unless the user explicitly requests browser use, do not open them with OpenPreview, browser tools or shell commands, including for validation or screenshots. The workbench polls preview state and loads the page automatically. Before opening or reopening H5 preview, call status once to reuse an existing process. Do not repeatedly poll status or sleep while waiting for H5 compilation; the workbench handles that.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "required": [
+      "projectRoot"
+    ]
+  }
+}

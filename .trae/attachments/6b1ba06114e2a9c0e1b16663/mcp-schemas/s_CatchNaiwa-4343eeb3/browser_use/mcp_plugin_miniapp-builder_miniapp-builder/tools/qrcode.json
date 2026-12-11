@@ -1,0 +1,37 @@
+{
+  "name": "qrcode",
+  "description": "generate (default) requires platform: prepare its locked SDK on demand and upload a preview package to generate a QR code. Reuse a successful same-platform build when sources and output are unchanged; otherwise build current code. First use downloads only the selected platform SDK and may run installation scripts; later calls reuse the installation. Requires configured credentials and user intent to upload for preview. Returns operationId; poll status with that ID. read requires operationId: return the latest successful, non-stale QR for that platform as image { mimeType, data (base64) }, downloading the generated image if needed, without installing, building or uploading. Missing, stale or expired QR codes return unavailable: true without an image. QR artifacts are retained independently of the latest task; their IDs are available in status.qrcodes. Enter credentials in the workbench, never in chat.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "generate",
+          "read"
+        ],
+        "default": "generate"
+      },
+      "platform": {
+        "type": "string",
+        "enum": [
+          "weapp",
+          "tt",
+          "alipay"
+        ]
+      },
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "required": [
+      "projectRoot"
+    ]
+  }
+}

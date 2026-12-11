@@ -1,0 +1,26 @@
+{
+  "name": "control",
+  "description": "Control the H5 preview without opening a card or workbench. start starts/reuses H5 compilation; restart stops and starts compilation; stop terminates it. Missing declared dependencies must be installed first with the project package manager; npm projects may use prepare install. control does not install dependencies or launch background repair tasks. After start/restart, immediately call workbench to display the project card without waiting for compilation. stop returns the stopped preview state. H5 runtime/network logs require an open workbench. H5 URLs are internal to the MCP App workbench. Unless the user explicitly requests browser use, do not open them with OpenPreview, browser tools or shell commands, including for validation or screenshots. The workbench polls preview state and loads the page automatically. Before opening or reopening H5 preview, call status once to reuse an existing process. Do not repeatedly poll status or sleep while waiting for H5 compilation; the workbench handles that.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "start",
+          "restart",
+          "stop"
+        ]
+      }
+    },
+    "required": [
+      "projectRoot",
+      "action"
+    ]
+  }
+}
