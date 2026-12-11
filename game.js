@@ -8,6 +8,7 @@ const MAX_MISSES = 3;
 const GOLD_PER_HIT = 10;
 const INITIAL_GOLD = 50;
 const FREEZE_BONUS_MS = 10000;
+const DEFAULT_SKIN = 'assets/default-look.png';
 
 const DEFAULT_SETTINGS = Object.freeze({
   holes: 9,
@@ -908,16 +909,12 @@ function compressImage(file, maxSize) {
 }
 
 function applySkin() {
+  const skin = state.skin || DEFAULT_SKIN;
   document.querySelectorAll('.mole').forEach((mole) => {
     const image = mole.querySelector('.mole-skin');
     if (!image) return;
-    if (state.skin) {
-      image.src = state.skin;
-      mole.classList.add('has-skin');
-    } else {
-      image.removeAttribute('src');
-      mole.classList.remove('has-skin');
-    }
+    if (image.getAttribute('src') !== skin) image.src = skin;
+    mole.classList.add('has-skin');
   });
 }
 
